@@ -39,7 +39,7 @@
             color: var(--text-primary);
             line-height: 1.65;
             overflow-x: hidden;
-            padding-bottom: 90px; /* مساحة للشريط العائم في الهاتف */
+            padding-bottom: 90px;
         }
 
         @media (min-width: 901px) {
@@ -183,9 +183,10 @@
         /* Packages Grid & Mobile Swipe Carousel */
         .packages-grid {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 22px;
-            margin-bottom: 48px;
+            grid-template-columns: repeat(2, 1fr);
+            max-width: 820px;
+            margin: 0 auto 48px;
+            gap: 24px;
         }
 
         .swipe-hint {
@@ -197,10 +198,11 @@
             opacity: 0.85;
         }
 
-        @media (max-width: 860px) {
+        @media (max-width: 760px) {
             .swipe-hint { display: block; }
             .packages-grid {
                 display: flex;
+                max-width: 100%;
                 overflow-x: auto;
                 scroll-snap-type: x mandatory;
                 gap: 14px;
@@ -210,7 +212,7 @@
             }
             .packages-grid::-webkit-scrollbar { display: none; }
             .pkg-card {
-                min-width: 84%;
+                min-width: 85%;
                 scroll-snap-align: center;
                 flex-shrink: 0;
             }
@@ -220,7 +222,7 @@
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-lg);
-            padding: 26px 20px;
+            padding: 28px 22px;
             position: relative;
             transition: all 0.3s ease;
             display: flex;
@@ -253,8 +255,8 @@
             box-shadow: 0 4px 12px rgba(212, 175, 55, 0.35);
         }
 
-        .pkg-name { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; color: #fff; }
-        .pkg-price { font-size: 1.9rem; font-weight: 900; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 16px; }
+        .pkg-name { font-size: 1.18rem; font-weight: 800; margin-bottom: 6px; color: #fff; }
+        .pkg-price { font-size: 2rem; font-weight: 900; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 16px; }
         .pkg-price span { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); -webkit-text-fill-color: var(--text-secondary); }
         
         .pkg-features { list-style: none; margin-bottom: 22px; }
@@ -283,7 +285,7 @@
         .pkg-card.popular .select-pkg-btn { background: var(--gold-gradient); color: #000; border: none; }
         .select-pkg-btn:active { transform: scale(0.98); }
 
-        /* Configurator Wrapper - Spacious on Mobile */
+        /* Configurator Wrapper */
         .configurator-wrapper {
             background: var(--bg-surface);
             backdrop-filter: blur(20px);
@@ -337,7 +339,6 @@
             color: #fff;
         }
 
-        /* 16px font-size prevents iOS auto-zoom on focus */
         input[type="text"], input[type="number"], select, textarea {
             width: 100%;
             background: rgba(8, 8, 12, 0.9);
@@ -456,9 +457,9 @@
         .theme-minimal .mock-bar { background: #0f172a; }
         .theme-minimal .mock-box { background: #e2e8f0; }
 
-        .theme-Cyberpunk Neon { background: #09090b; border-color: #ca8a04; }
-        .theme-Cyberpunk Neon .mock-bar { background: #eab308; }
-        .theme-Cyberpunk Neon .mock-box { background: #18181b; border: 1px solid rgba(234, 179, 8, 0.4); }
+        .theme-luxury { background: #09090b; border-color: #ca8a04; }
+        .theme-luxury .mock-bar { background: #eab308; }
+        .theme-luxury .mock-box { background: #18181b; border: 1px solid rgba(234, 179, 8, 0.4); }
 
         .theme-store { background: #ffffff; }
         .theme-store .mock-bar { background: #16a34a; }
@@ -561,6 +562,14 @@
         .total-box span { display: block; font-size: 0.82rem; color: var(--gold-light); }
         .total-amount { font-size: 2rem; font-weight: 900; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
+        .proposed-badge {
+            display: none;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(212, 175, 55, 0.35);
+            font-size: 0.86rem;
+            color: #34d399;
+            font-weight: 700;
         }
 
         .whatsapp-btn {
@@ -571,7 +580,7 @@
             border-radius: 14px;
             padding: 16px;
             font-size: 1.05rem;
-            font-weight: 999;
+            font-weight: 800;
             cursor: pointer;
             display: flex;
             justify-content: center;
@@ -687,8 +696,7 @@
 
         <div class="swipe-hint">← اسحب يميناً أو يساراً لاستعراض جميع الباقات →</div>
 
-       
-
+        <div class="packages-grid">
             <div class="pkg-card popular">
                 <span class="popular-badge">الأكثر طلباً</span>
                 <div>
@@ -707,7 +715,7 @@
             <div class="pkg-card">
                 <div>
                     <div class="pkg-name">سيت ويب بروفيسيونيل متكامل</div>
-                    <div class="pkg-price">2200 <span>درهم / متكامل</span></div>
+                    <div class="pkg-price">2300 <span>درهم / متكامل</span></div>
                     <ul class="pkg-features">
                         <li>موقع ويب بروفيسيونيل متكامل أو نظام مخصص</li>
                         <li>تصميم خاص وحصري بهوية مشروعك التجارية</li>
@@ -736,10 +744,9 @@
                     <span class="step-badge">الخطوة 2</span>
                     <label class="main-label" for="projectType">اختر نوع الموقع المطلوب *</label>
                     <select id="projectType" onchange="handleTypeChange()">
-                       
                         <option value="ecommerce" data-price="999" data-time="3 أيام" data-recommended="design-luxury" selected>متجر إلكتروني متكامل (E-commerce) - 999 درهم</option>
                         <option value="company" data-price="650" data-time="3 أيام" data-recommended="design-corporate">موقع تعريفي لشركة / عيادة / مكتب - 650 درهم</option>
-                        <option value="saas" data-price="2200" data-time="4 - 6 أيام" data-recommended="design-glass">سيت ويب بروفيسيونيل متكامل / نظام خاص - 2300 درهم</option>
+                        <option value="saas" data-price="2300" data-time="4 - 6 أيام" data-recommended="design-glass">سيت ويب بروفيسيونيل متكامل / نظام خاص - 2300 درهم</option>
                         <option value="portfolio" data-price="450" data-time="48 ساعة" data-recommended="design-luxury">معرض أعمال شخصي / براند فاخر - 450 درهم</option>
                     </select>
                 </div>
@@ -750,13 +757,13 @@
                     <label class="main-label">اختر ستايل التصميم (Design) المفضل لموقعك *</label>
                     <div class="designs-grid" id="designsGrid">
                         
-                        <div class="design-card active" id="design-luxury" onclick="selectDesign(this, 'Cyberpunk Neon (أسود وذهبي ملكي فاخر)')">
+                        <div class="design-card active" id="design-luxury" onclick="selectDesign(this, 'Luxury Gold & Black (أسود وذهبي ملكي فاخر)')">
                             <div class="mockup-preview theme-luxury">
                                 <div class="mock-bar"></div>
                                 <div class="mock-boxes"><div class="mock-box"></div><div class="mock-box"></div></div>
                             </div>
                             <div class="design-meta">
-                                <h4>Cyberpunk Neon (ملكي فاخر)</h4>
+                                <h4>Luxury Gold & Black (ملكي فاخر)</h4>
                                 <p>أسود عميق مع لمسات ذهبية عصرية (الأمثل للمتاجر الفاخرة والساعات).</p>
                             </div>
                         </div>
@@ -895,7 +902,7 @@
 
                 <div class="summary-row">
                     <span>الديزاين المختار:</span>
-                    <strong id="summaryDesign" style="color: var(--gold-light);">Cyberpunk Neon</strong>
+                    <strong id="summaryDesign" style="color: var(--gold-light);">Luxury Gold & Black</strong>
                 </div>
 
                 <div class="summary-row">
@@ -910,7 +917,7 @@
 
                 <div class="total-box">
                     <span>التكلفة التقديرية للباقة</span>
-                    <div class="total-amount"><span id="totalPrice" style="font-size: 2.2rem; display: inline;">800</span> درهم</div>
+                    <div class="total-amount"><span id="totalPrice" style="font-size: 2.2rem; display: inline;">999</span> درهم</div>
                     <div class="proposed-badge" id="proposedBadge">
                         الثمن المقترح من طرفك: <span id="proposedSummaryValue" style="display: inline; color: var(--gold-light); font-weight: 900;"></span> درهم
                     </div>
@@ -931,7 +938,7 @@
 <div class="mobile-sticky-bar">
     <div class="mobile-bar-price">
         <small>التكلفة التقديرية</small>
-        <strong><span id="mobileTotalPrice">800</span> درهم</strong>
+        <strong><span id="mobileTotalPrice">999</span> درهم</strong>
     </div>
     <button type="button" class="mobile-bar-btn" onclick="triggerMobileOrder()">
         <span>اطلب الآن</span>
@@ -944,7 +951,7 @@
 </footer>
 
 <script>
-    let selectedDesignName = "Cyberpunk Neon (أسود وذهبي ملكي فاخر)";
+    let selectedDesignName = "Luxury Gold & Black (أسود وذهبي ملكي فاخر)";
 
     function selectDesign(cardElement, designTitle) {
         document.querySelectorAll('.design-card').forEach(card => card.classList.remove('active'));
