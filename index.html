@@ -456,9 +456,9 @@
         .theme-minimal .mock-bar { background: #0f172a; }
         .theme-minimal .mock-box { background: #e2e8f0; }
 
-        .theme-luxury { background: #09090b; border-color: #ca8a04; }
-        .theme-luxury .mock-bar { background: #eab308; }
-        .theme-luxury .mock-box { background: #18181b; border: 1px solid rgba(234, 179, 8, 0.4); }
+        .theme-Cyberpunk Neon { background: #09090b; border-color: #ca8a04; }
+        .theme-Cyberpunk Neon .mock-bar { background: #eab308; }
+        .theme-Cyberpunk Neon .mock-box { background: #18181b; border: 1px solid rgba(234, 179, 8, 0.4); }
 
         .theme-store { background: #ffffff; }
         .theme-store .mock-bar { background: #16a34a; }
@@ -561,14 +561,6 @@
         .total-box span { display: block; font-size: 0.82rem; color: var(--gold-light); }
         .total-amount { font-size: 2rem; font-weight: 900; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
-        .proposed-badge {
-            display: none;
-            margin-top: 8px;
-            padding-top: 8px;
-            border-top: 1px dashed rgba(212, 175, 55, 0.35);
-            font-size: 0.86rem;
-            color: #34d399;
-            font-weight: 700;
         }
 
         .whatsapp-btn {
@@ -579,7 +571,7 @@
             border-radius: 14px;
             padding: 16px;
             font-size: 1.05rem;
-            font-weight: 800;
+            font-weight: 999;
             cursor: pointer;
             display: flex;
             justify-content: center;
@@ -728,7 +720,7 @@
             <div class="pkg-card">
                 <div>
                     <div class="pkg-name">سيت ويب بروفيسيونيل متكامل</div>
-                    <div class="pkg-price">2300 <span>درهم / متكامل</span></div>
+                    <div class="pkg-price">2200 <span>درهم / متكامل</span></div>
                     <ul class="pkg-features">
                         <li>موقع ويب بروفيسيونيل متكامل أو نظام مخصص</li>
                         <li>تصميم خاص وحصري بهوية مشروعك التجارية</li>
@@ -757,8 +749,8 @@
                     <span class="step-badge">الخطوة 2</span>
                     <label class="main-label" for="projectType">اختر نوع الموقع المطلوب *</label>
                     <select id="projectType" onchange="handleTypeChange()">
-                        <option value="landing" data-price="399" data-time="48 ساعة" data-recommended="design-store">صفحة هبوط لمنتج واحد (Landing Page) - 399 درهم</option>
-                        <option value="ecommerce" data-price="800" data-time="3 أيام" data-recommended="design-luxury" selected>متجر إلكتروني متكامل (E-commerce) - 800 درهم</option>
+                       
+                        <option value="ecommerce" data-price="800" data-time="3 أيام" data-recommended="design-luxury" selected>متجر إلكتروني متكامل (E-commerce) - 999 درهم</option>
                         <option value="company" data-price="650" data-time="3 أيام" data-recommended="design-corporate">موقع تعريفي لشركة / عيادة / مكتب - 650 درهم</option>
                         <option value="saas" data-price="2300" data-time="4 - 6 أيام" data-recommended="design-glass">سيت ويب بروفيسيونيل متكامل / نظام خاص - 2300 درهم</option>
                         <option value="portfolio" data-price="450" data-time="48 ساعة" data-recommended="design-luxury">معرض أعمال شخصي / براند فاخر - 450 درهم</option>
@@ -771,13 +763,13 @@
                     <label class="main-label">اختر ستايل التصميم (Design) المفضل لموقعك *</label>
                     <div class="designs-grid" id="designsGrid">
                         
-                        <div class="design-card active" id="design-luxury" onclick="selectDesign(this, 'Luxury Gold & Black (أسود وذهبي ملكي فاخر)')">
+                        <div class="design-card active" id="design-luxury" onclick="selectDesign(this, 'Cyberpunk Neon (أسود وذهبي ملكي فاخر)')">
                             <div class="mockup-preview theme-luxury">
                                 <div class="mock-bar"></div>
                                 <div class="mock-boxes"><div class="mock-box"></div><div class="mock-box"></div></div>
                             </div>
                             <div class="design-meta">
-                                <h4>Luxury Gold & Black (ملكي فاخر)</h4>
+                                <h4>Cyberpunk Neon (ملكي فاخر)</h4>
                                 <p>أسود عميق مع لمسات ذهبية عصرية (الأمثل للمتاجر الفاخرة والساعات).</p>
                             </div>
                         </div>
@@ -916,7 +908,7 @@
 
                 <div class="summary-row">
                     <span>الديزاين المختار:</span>
-                    <strong id="summaryDesign" style="color: var(--gold-light);">Luxury Gold & Black</strong>
+                    <strong id="summaryDesign" style="color: var(--gold-light);">Cyberpunk Neon</strong>
                 </div>
 
                 <div class="summary-row">
@@ -965,7 +957,7 @@
 </footer>
 
 <script>
-    let selectedDesignName = "Luxury Gold & Black (أسود وذهبي ملكي فاخر)";
+    let selectedDesignName = "Cyberpunk Neon (أسود وذهبي ملكي فاخر)";
 
     function selectDesign(cardElement, designTitle) {
         document.querySelectorAll('.design-card').forEach(card => card.classList.remove('active'));
