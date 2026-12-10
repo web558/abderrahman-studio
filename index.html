@@ -2,22 +2,24 @@
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Abderrahman Studio | Luxury Edition</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Abderrahman Studio | تصميم وتطوير المواقع الفاخرة</title>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg-main: #060608;
-            --bg-surface: rgba(18, 18, 22, 0.85);
-            --bg-card: rgba(24, 24, 30, 0.6);
-            --border-subtle: rgba(212, 175, 55, 0.15);
-            --border-highlight: rgba(212, 175, 55, 0.6);
+            --bg-main: #050507;
+            --bg-surface: rgba(16, 16, 21, 0.92);
+            --bg-card: rgba(22, 22, 29, 0.75);
+            --border-subtle: rgba(212, 175, 55, 0.16);
+            --border-highlight: rgba(212, 175, 55, 0.65);
             --gold: #d4af37;
-            --gold-light: #f3e5ab;
-            --gold-gradient: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa771c 100%);
+            --gold-light: #f5e7b2;
+            --gold-gradient: linear-gradient(135deg, #c59b27 0%, #fcf6ba 30%, #b38728 60%, #fbf5b7 85%, #aa771c 100%);
             --whatsapp: #25D366;
-            --text-primary: #f4f4f5;
+            --text-primary: #f8fafc;
             --text-secondary: #a1a1aa;
+            --radius-lg: 22px;
+            --radius-md: 14px;
         }
 
         * {
@@ -26,16 +28,22 @@
             padding: 0;
             font-family: 'Cairo', sans-serif;
             scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
         }
 
         body {
             background-color: var(--bg-main);
             background-image: 
-                radial-gradient(ellipse 80% 50% at 50% -20%, rgba(212, 175, 55, 0.12), transparent),
-                radial-gradient(circle at 90% 60%, rgba(179, 135, 40, 0.05), transparent 40%);
+                radial-gradient(ellipse 90% 45% at 50% -15%, rgba(212, 175, 55, 0.14), transparent),
+                radial-gradient(circle at 85% 55%, rgba(179, 135, 40, 0.06), transparent 45%);
             color: var(--text-primary);
-            line-height: 1.6;
+            line-height: 1.65;
             overflow-x: hidden;
+            padding-bottom: 90px; /* مساحة للشريط العائم في الهاتف */
+        }
+
+        @media (min-width: 901px) {
+            body { padding-bottom: 0; }
         }
 
         /* Navbar */
@@ -43,11 +51,11 @@
             position: sticky;
             top: 0;
             z-index: 100;
-            background: rgba(6, 6, 8, 0.9);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            background: rgba(5, 5, 7, 0.88);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
             border-bottom: 1px solid var(--border-subtle);
-            padding: 14px 24px;
+            padding: 12px 16px;
         }
 
         .nav-container {
@@ -56,69 +64,72 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
         }
 
         .brand {
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             font-weight: 900;
-            font-size: 1.25rem;
+            font-size: 1.15rem;
             color: #fff;
             text-decoration: none;
         }
 
         .brand-logo {
-            width: 38px;
-            height: 38px;
+            width: 36px;
+            height: 36px;
             background: var(--gold-gradient);
             border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 900;
-            font-size: 1.2rem;
+            font-size: 1.15rem;
             color: #000;
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+            box-shadow: 0 0 18px rgba(212, 175, 55, 0.35);
+            flex-shrink: 0;
         }
 
         .status-pill {
             display: flex;
             align-items: center;
-            gap: 8px;
-            background: rgba(212, 175, 55, 0.08);
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            padding: 5px 14px;
+            gap: 7px;
+            background: rgba(212, 175, 55, 0.09);
+            border: 1px solid rgba(212, 175, 55, 0.32);
+            padding: 5px 12px;
             border-radius: 99px;
-            font-size: 0.8rem;
+            font-size: 0.76rem;
             color: var(--gold-light);
             font-weight: 700;
+            white-space: nowrap;
         }
 
         .status-dot {
-            width: 8px;
-            height: 8px;
-            background: var(--gold);
+            width: 7px;
+            height: 7px;
+            background: #22c55e;
             border-radius: 50%;
-            box-shadow: 0 0 10px var(--gold);
+            box-shadow: 0 0 8px #22c55e;
             animation: pulse 2s infinite;
         }
 
         @keyframes pulse {
             0%, 100% { opacity: 1; transform: scale(1); }
-            50% { opacity: 0.5; transform: scale(1.2); }
+            50% { opacity: 0.4; transform: scale(1.25); }
         }
 
         .container {
             max-width: 1140px;
             margin: 0 auto;
-            padding: 0 20px;
+            padding: 0 16px;
         }
 
         /* Hero Section */
         .hero {
             text-align: center;
-            padding: 60px 0 40px;
+            padding: 44px 0 32px;
         }
 
         .hero-tag {
@@ -126,19 +137,18 @@
             background: rgba(212, 175, 55, 0.1);
             border: 1px solid rgba(212, 175, 55, 0.3);
             color: var(--gold-light);
-            padding: 6px 18px;
+            padding: 6px 16px;
             border-radius: 99px;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
             font-weight: 700;
-            margin-bottom: 16px;
-            letter-spacing: 0.5px;
+            margin-bottom: 14px;
         }
 
         .hero h1 {
-            font-size: clamp(2rem, 4.2vw, 3.2rem);
+            font-size: clamp(1.75rem, 4.5vw, 3.1rem);
             font-weight: 900;
-            line-height: 1.25;
-            margin-bottom: 16px;
+            line-height: 1.3;
+            margin-bottom: 14px;
             background: var(--gold-gradient);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -146,41 +156,71 @@
 
         .hero p {
             color: var(--text-secondary);
-            font-size: 1.05rem;
-            max-width: 680px;
-            margin: 0 auto 24px;
+            font-size: 0.98rem;
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 0 6px;
         }
 
-        /* Packages Grid */
+        /* Section Titles */
         .section-title {
             text-align: center;
-            margin-bottom: 32px;
+            margin-bottom: 24px;
         }
 
         .section-title h2 {
-            font-size: 1.8rem;
-            font-weight: 800;
-            margin-bottom: 6px;
+            font-size: 1.55rem;
+            font-weight: 900;
+            margin-bottom: 4px;
             color: #fff;
         }
 
         .section-title p {
             color: var(--text-secondary);
-            font-size: 0.92rem;
+            font-size: 0.88rem;
         }
 
+        /* Packages Grid & Mobile Swipe Carousel */
         .packages-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 24px;
-            margin-bottom: 60px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            margin-bottom: 48px;
+        }
+
+        .swipe-hint {
+            display: none;
+            text-align: center;
+            font-size: 0.78rem;
+            color: var(--gold-light);
+            margin-bottom: 12px;
+            opacity: 0.85;
+        }
+
+        @media (max-width: 860px) {
+            .swipe-hint { display: block; }
+            .packages-grid {
+                display: flex;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                gap: 14px;
+                padding: 14px 4px 20px;
+                margin-bottom: 32px;
+                scrollbar-width: none;
+            }
+            .packages-grid::-webkit-scrollbar { display: none; }
+            .pkg-card {
+                min-width: 84%;
+                scroll-snap-align: center;
+                flex-shrink: 0;
+            }
         }
 
         .pkg-card {
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
-            border-radius: 20px;
-            padding: 30px 24px;
+            border-radius: var(--radius-lg);
+            padding: 26px 20px;
             position: relative;
             transition: all 0.3s ease;
             display: flex;
@@ -189,126 +229,137 @@
         }
 
         .pkg-card:hover {
-            transform: translateY(-5px);
+            transform: translateY(-4px);
             border-color: var(--border-highlight);
-            background: rgba(24, 24, 30, 0.85);
             box-shadow: 0 15px 30px rgba(0, 0, 0, 0.5);
         }
 
         .pkg-card.popular {
-            border-color: var(--gold);
-            background: linear-gradient(180deg, rgba(212, 175, 55, 0.08) 0%, rgba(18, 18, 22, 0.9) 100%);
-            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.1);
+            border: 1.5px solid var(--gold);
+            background: linear-gradient(180deg, rgba(212, 175, 55, 0.11) 0%, rgba(16, 16, 21, 0.95) 100%);
+            box-shadow: 0 12px 32px rgba(212, 175, 55, 0.12);
         }
 
         .popular-badge {
             position: absolute;
             top: -12px;
-            left: 24px;
+            left: 20px;
             background: var(--gold-gradient);
             color: #000;
-            font-size: 0.75rem;
+            font-size: 0.74rem;
             font-weight: 900;
             padding: 4px 14px;
             border-radius: 99px;
-            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+            box-shadow: 0 4px 12px rgba(212, 175, 55, 0.35);
         }
 
-        .pkg-name { font-size: 1.2rem; font-weight: 800; margin-bottom: 8px; color: #fff; }
-        .pkg-price { font-size: 1.85rem; font-weight: 900; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 16px; }
-        .pkg-price span { font-size: 0.82rem; font-weight: 500; color: var(--text-secondary); -webkit-text-fill-color: var(--text-secondary); }
-        .pkg-features { list-style: none; margin-bottom: 24px; }
+        .pkg-name { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; color: #fff; }
+        .pkg-price { font-size: 1.9rem; font-weight: 900; background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 16px; }
+        .pkg-price span { font-size: 0.8rem; font-weight: 600; color: var(--text-secondary); -webkit-text-fill-color: var(--text-secondary); }
+        
+        .pkg-features { list-style: none; margin-bottom: 22px; }
         .pkg-features li {
             font-size: 0.88rem;
-            color: #d4d4d8;
+            color: #e4e4e7;
             margin-bottom: 10px;
             display: flex;
-            align-items: center;
-            gap: 10px;
+            align-items: flex-start;
+            gap: 9px;
         }
-        .pkg-features li::before { content: "◆"; color: var(--gold); font-size: 0.75rem; }
+        .pkg-features li::before { content: "✦"; color: var(--gold); font-size: 0.8rem; margin-top: 2px; }
 
         .select-pkg-btn {
             width: 100%;
-            padding: 12px;
-            border-radius: 12px;
+            padding: 13px;
+            border-radius: var(--radius-md);
             border: 1px solid var(--border-highlight);
             background: rgba(212, 175, 55, 0.1);
             color: var(--gold-light);
-            font-weight: 700;
+            font-weight: 800;
+            font-size: 0.92rem;
             cursor: pointer;
             transition: all 0.2s;
         }
-        .pkg-card.popular .select-pkg-btn { background: var(--gold-gradient); color: #000; border: none; font-weight: 800; }
-        .select-pkg-btn:hover { background: var(--gold); color: #000; }
+        .pkg-card.popular .select-pkg-btn { background: var(--gold-gradient); color: #000; border: none; }
+        .select-pkg-btn:active { transform: scale(0.98); }
 
-        /* Configurator Section */
+        /* Configurator Wrapper - Spacious on Mobile */
         .configurator-wrapper {
             background: var(--bg-surface);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border: 1px solid var(--border-subtle);
-            border-radius: 28px;
-            padding: 38px 30px;
-            margin-bottom: 60px;
-            box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.8);
+            border-radius: 26px;
+            padding: 32px 26px;
+            margin-bottom: 50px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.85);
+        }
+
+        @media (max-width: 600px) {
+            .configurator-wrapper {
+                padding: 24px 16px;
+                border-radius: 20px;
+                margin-left: -4px;
+                margin-right: -4px;
+            }
         }
 
         .config-grid {
             display: grid;
             grid-template-columns: 1.55fr 1fr;
-            gap: 36px;
+            gap: 32px;
         }
 
         @media (max-width: 900px) {
-            .config-grid { grid-template-columns: 1fr; }
+            .config-grid { grid-template-columns: 1fr; gap: 28px; }
         }
 
         .step-badge {
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            background: rgba(212, 175, 55, 0.1);
+            background: rgba(212, 175, 55, 0.12);
             color: var(--gold-light);
-            font-size: 0.8rem;
+            font-size: 0.78rem;
             font-weight: 800;
             padding: 4px 12px;
             border-radius: 8px;
-            margin-bottom: 10px;
-            border: 1px solid rgba(212, 175, 55, 0.25);
+            margin-bottom: 8px;
+            border: 1px solid rgba(212, 175, 55, 0.28);
         }
 
-        .form-group { margin-bottom: 28px; }
+        .form-group { margin-bottom: 26px; }
         .form-group label.main-label {
             display: block;
             font-weight: 800;
-            font-size: 1.02rem;
+            font-size: 1rem;
             margin-bottom: 10px;
             color: #fff;
         }
 
+        /* 16px font-size prevents iOS auto-zoom on focus */
         input[type="text"], input[type="number"], select, textarea {
             width: 100%;
-            background: rgba(10, 10, 14, 0.85);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            padding: 14px 18px;
+            background: rgba(8, 8, 12, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.22);
+            border-radius: var(--radius-md);
+            padding: 15px 16px;
             color: #fff;
-            font-size: 0.95rem;
+            font-size: 16px; 
             outline: none;
             transition: border-color 0.2s, box-shadow 0.2s;
         }
         input:focus, select:focus, textarea:focus { 
             border-color: var(--gold); 
-            box-shadow: 0 0 10px rgba(212, 175, 55, 0.2);
+            box-shadow: 0 0 12px rgba(212, 175, 55, 0.22);
         }
 
         /* Custom Budget Box */
         .custom-budget-box {
-            background: rgba(212, 175, 55, 0.04);
-            border: 1px solid rgba(212, 175, 55, 0.2);
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.25);
             border-radius: 18px;
-            padding: 20px;
+            padding: 18px 16px;
         }
 
         .budget-input-wrapper {
@@ -319,15 +370,14 @@
 
         .budget-input-wrapper input {
             padding-left: 65px;
-            border-color: rgba(212, 175, 55, 0.3);
-            font-weight: 700;
-            font-size: 1.05rem;
+            border-color: rgba(212, 175, 55, 0.35);
+            font-weight: 800;
             color: var(--gold-light);
         }
 
         .currency-tag {
             position: absolute;
-            left: 18px;
+            left: 16px;
             color: var(--gold);
             font-weight: 800;
             font-size: 0.9rem;
@@ -341,17 +391,17 @@
             gap: 14px;
         }
 
-        @media (max-width: 550px) {
-            .designs-grid { grid-template-columns: 1fr; }
+        @media (max-width: 600px) {
+            .designs-grid { grid-template-columns: 1fr; gap: 12px; }
         }
 
         .design-card {
-            background: rgba(10, 10, 14, 0.8);
-            border: 2px solid var(--border-subtle);
+            background: rgba(9, 9, 13, 0.85);
+            border: 1.5px solid var(--border-subtle);
             border-radius: 16px;
             padding: 14px;
             cursor: pointer;
-            transition: all 0.25s ease;
+            transition: all 0.22s ease;
             position: relative;
             display: flex;
             flex-direction: column;
@@ -359,32 +409,32 @@
         }
 
         .design-card:hover {
-            border-color: rgba(212, 175, 55, 0.4);
-            transform: translateY(-2px);
+            border-color: rgba(212, 175, 55, 0.45);
         }
 
         .design-card.active {
             border-color: var(--gold);
-            background: rgba(212, 175, 55, 0.08);
-            box-shadow: 0 0 25px rgba(212, 175, 55, 0.25);
+            background: rgba(212, 175, 55, 0.09);
+            box-shadow: 0 0 22px rgba(212, 175, 55, 0.22);
         }
 
         .design-card.active::after {
-            content: "◆ مختار";
+            content: "✓ مختار";
             position: absolute;
             top: 10px;
             left: 10px;
             background: var(--gold-gradient);
             color: #000;
-            font-size: 0.7rem;
+            font-size: 0.72rem;
             font-weight: 900;
-            padding: 2px 9px;
+            padding: 3px 10px;
             border-radius: 99px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
         }
 
         /* Mini UI Mockup Previews */
         .mockup-preview {
-            height: 64px;
+            height: 62px;
             border-radius: 10px;
             padding: 8px;
             display: flex;
@@ -394,7 +444,7 @@
             border: 1px solid rgba(255,255,255,0.08);
         }
 
-        .mock-bar { height: 6px; width: 45%; border-radius: 4px; }
+        .mock-bar { height: 6px; width: 42%; border-radius: 4px; }
         .mock-boxes { display: flex; gap: 6px; }
         .mock-box { height: 26px; flex: 1; border-radius: 6px; }
 
@@ -430,8 +480,8 @@
         .theme-organic .mock-bar { background: #92400e; }
         .theme-organic .mock-box { background: #fef3c7; border: 1px solid #fde68a; }
 
-        .design-meta h4 { font-size: 0.92rem; font-weight: 800; color: #fff; margin-bottom: 2px; }
-        .design-meta p { font-size: 0.78rem; color: var(--text-secondary); line-height: 1.4; }
+        .design-meta h4 { font-size: 0.94rem; font-weight: 800; color: #fff; margin-bottom: 3px; }
+        .design-meta p { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45; }
 
         /* Addons Grid */
         .addons-grid {
@@ -440,44 +490,44 @@
             gap: 12px;
         }
 
-        @media (max-width: 500px) {
+        @media (max-width: 600px) {
             .addons-grid { grid-template-columns: 1fr; }
         }
 
         .addon-item {
-            background: rgba(10, 10, 14, 0.75);
+            background: rgba(9, 9, 13, 0.85);
             border: 1px solid var(--border-subtle);
             border-radius: 14px;
-            padding: 14px;
+            padding: 15px;
             cursor: pointer;
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             gap: 12px;
             transition: all 0.2s;
             user-select: none;
         }
 
-        .addon-item:hover { border-color: rgba(212, 175, 55, 0.4); }
-        .addon-item input { margin-top: 4px; accent-color: var(--gold); width: 18px; height: 18px; cursor: pointer; }
-        .addon-info span { display: block; font-size: 0.88rem; font-weight: 700; color: #fff; }
-        .addon-info small { color: var(--gold-light); font-size: 0.78rem; font-weight: 600; }
+        .addon-item:hover { border-color: rgba(212, 175, 55, 0.45); }
+        .addon-item input { accent-color: var(--gold); width: 20px; height: 20px; cursor: pointer; flex-shrink: 0; }
+        .addon-info span { display: block; font-size: 0.9rem; font-weight: 700; color: #fff; }
+        .addon-info small { color: var(--gold-light); font-size: 0.8rem; font-weight: 700; }
 
         /* Summary Box */
         .summary-box {
-            background: rgba(10, 10, 14, 0.95);
-            border: 1px solid var(--border-highlight);
-            border-radius: 24px;
-            padding: 26px;
+            background: rgba(8, 8, 12, 0.96);
+            border: 1.5px solid var(--border-highlight);
+            border-radius: 22px;
+            padding: 24px 20px;
             height: fit-content;
             position: sticky;
-            top: 85px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            top: 80px;
+            box-shadow: 0 12px 35px rgba(0,0,0,0.65);
         }
 
         .summary-box h3 {
-            font-size: 1.2rem;
-            font-weight: 800;
-            margin-bottom: 18px;
+            font-size: 1.18rem;
+            font-weight: 900;
+            margin-bottom: 16px;
             padding-bottom: 12px;
             border-bottom: 1px solid var(--border-subtle);
             color: var(--gold);
@@ -486,24 +536,25 @@
         .summary-row {
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            align-items: flex-start;
             margin-bottom: 14px;
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             color: var(--text-secondary);
-            gap: 10px;
+            gap: 12px;
         }
 
         .summary-row strong {
             color: #fff;
             text-align: left;
+            font-weight: 700;
         }
 
         .total-box {
             background: rgba(212, 175, 55, 0.08);
-            border: 1px solid rgba(212, 175, 55, 0.3);
+            border: 1px solid rgba(212, 175, 55, 0.35);
             border-radius: 16px;
-            padding: 18px;
-            margin: 20px 0;
+            padding: 16px;
+            margin: 18px 0;
             text-align: center;
         }
 
@@ -514,8 +565,8 @@
             display: none;
             margin-top: 8px;
             padding-top: 8px;
-            border-top: 1px dashed rgba(212, 175, 55, 0.3);
-            font-size: 0.88rem;
+            border-top: 1px dashed rgba(212, 175, 55, 0.35);
+            font-size: 0.86rem;
             color: #34d399;
             font-weight: 700;
         }
@@ -534,25 +585,79 @@
             justify-content: center;
             align-items: center;
             gap: 10px;
-            box-shadow: 0 10px 25px -5px rgba(37, 211, 102, 0.4);
+            box-shadow: 0 10px 25px -5px rgba(37, 211, 102, 0.45);
             transition: transform 0.2s, box-shadow 0.2s;
         }
-        .whatsapp-btn:hover { transform: translateY(-2px); box-shadow: 0 15px 30px -5px rgba(37, 211, 102, 0.6); }
+        .whatsapp-btn:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -5px rgba(37, 211, 102, 0.65); }
+        .whatsapp-btn:active { transform: scale(0.98); }
 
         .guarantee-text {
             text-align: center;
             font-size: 0.78rem;
             color: var(--text-secondary);
-            margin-top: 14px;
+            margin-top: 12px;
+        }
+
+        /* Mobile Sticky Bottom Bar */
+        .mobile-sticky-bar {
+            display: none;
+        }
+
+        @media (max-width: 900px) {
+            .mobile-sticky-bar {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                z-index: 999;
+                background: rgba(10, 10, 14, 0.94);
+                backdrop-filter: blur(18px);
+                -webkit-backdrop-filter: blur(18px);
+                border-top: 1px solid var(--border-highlight);
+                padding: 10px 16px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                box-shadow: 0 -10px 25px rgba(0,0,0,0.7);
+            }
+            .mobile-bar-price {
+                display: flex;
+                flex-direction: column;
+            }
+            .mobile-bar-price small {
+                font-size: 0.72rem;
+                color: var(--text-secondary);
+            }
+            .mobile-bar-price strong {
+                font-size: 1.25rem;
+                font-weight: 900;
+                color: var(--gold-light);
+                line-height: 1.2;
+            }
+            .mobile-bar-btn {
+                background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+                color: #fff;
+                border: none;
+                border-radius: 12px;
+                padding: 11px 18px;
+                font-size: 0.92rem;
+                font-weight: 800;
+                display: flex;
+                align-items: center;
+                gap: 7px;
+                cursor: pointer;
+                box-shadow: 0 4px 15px rgba(37, 211, 102, 0.35);
+            }
         }
 
         footer {
             text-align: center;
-            padding: 32px 20px;
+            padding: 28px 16px;
             border-top: 1px solid var(--border-subtle);
             color: var(--text-secondary);
-            font-size: 0.85rem;
-            background: rgba(6,6,8,0.5);
+            font-size: 0.82rem;
+            background: rgba(5,5,7,0.7);
         }
         
         footer strong { color: var(--gold); }
@@ -568,7 +673,7 @@
         </a>
         <div class="status-pill">
             <span class="status-dot"></span>
-            <span>متاح لاستقبال المشاريع</span>
+            <span>متاح للمشاريع</span>
         </div>
     </div>
 </nav>
@@ -578,7 +683,7 @@
     <section class="hero">
         <span class="hero-tag">تطوير المواقع والمتاجر الإلكترونية الفاخرة بالمغرب</span>
         <h1>ارتقِ بمشروعك إلى المستوى الملكي بتصميم رقمي فريد</h1>
-        <p>اختر نوع الموقع، حدد الستايل الملكي (Luxury Design) المفضل لديك، واقترح ميزانيتك لنصمم لك موقعاً يليق بطموحاتك.</p>
+        <p>اختر الباقة المناسبة، حدد ستايل التصميم المفضل لديك، واطلب موقعك مباشرة عبر واتساب في أقل من دقيقة.</p>
     </section>
 
     <!-- Packages Section -->
@@ -588,6 +693,8 @@
             <p>اختر الباقة المناسبة لطبيعة عملك لتعبئة تفاصيل الطلب تلقائياً</p>
         </div>
 
+        <div class="swipe-hint">← اسحب يميناً أو يساراً لاستعراض جميع الباقات →</div>
+
         <div class="packages-grid">
             <div class="pkg-card">
                 <div>
@@ -595,9 +702,9 @@
                     <div class="pkg-price">399 <span>درهم / لمرة واحدة</span></div>
                     <ul class="pkg-features">
                         <li>صفحة هبوط احترافية لمنتج أو خدمة</li>
-                        <li>زر طلب مباشر عبر واتساب</li>
-                        <li>تصميم عصري سريع التحميل</li>
-                        <li>استضافة مجانية مدى الحياة</li>
+                        <li>زر طلب مباشر وسريع عبر واتساب</li>
+                        <li>تصميم عصري متجاوب 100% مع الهاتف</li>
+                        <li>استضافة سريعة ومجانية مدى الحياة</li>
                     </ul>
                 </div>
                 <button type="button" class="select-pkg-btn" onclick="choosePackage('landing')">اختيار هذه الباقة</button>
@@ -620,13 +727,13 @@
 
             <div class="pkg-card">
                 <div>
-                    <div class="pkg-name">نظام ويب / أداة مخصصة (SaaS)</div>
-                    <div class="pkg-price">1500 <span>درهم / يبدأ من</span></div>
+                    <div class="pkg-name">سيت ويب بروفيسيونيل متكامل</div>
+                    <div class="pkg-price">2300 <span>درهم / متكامل</span></div>
                     <ul class="pkg-features">
-                        <li>نظام فواتير أو حجز مواعيد أو موقع شركة</li>
-                        <li>تصدير ملفات PDF وتقارير احترافية</li>
-                        <li>تصميم خاص بهوية مشروعك التجارية</li>
-                        <li>دعم فني وتعديلات مجانية بعد التسليم</li>
+                        <li>موقع ويب بروفيسيونيل متكامل أو نظام مخصص</li>
+                        <li>تصميم خاص وحصري بهوية مشروعك التجارية</li>
+                        <li>سرعة فائقة وتهيئة متقدمة لمحركات البحث</li>
+                        <li>دعم فني وتعديلات مجانية شاملة بعد التسليم</li>
                     </ul>
                 </div>
                 <button type="button" class="select-pkg-btn" onclick="choosePackage('saas')">اختيار هذه الباقة</button>
@@ -642,7 +749,7 @@
                 <div class="form-group">
                     <span class="step-badge">الخطوة 1</span>
                     <label class="main-label" for="clientName">الاسم الكامل أو اسم المشروع *</label>
-                    <input type="text" id="clientName" placeholder="مثال: Electro Phone / متجر الأناقة..." required>
+                    <input type="text" id="clientName" placeholder="مثال: AB-Market / متجر الأناقة..." required>
                 </div>
 
                 <!-- Step 2 -->
@@ -650,10 +757,10 @@
                     <span class="step-badge">الخطوة 2</span>
                     <label class="main-label" for="projectType">اختر نوع الموقع المطلوب *</label>
                     <select id="projectType" onchange="handleTypeChange()">
-                        <option value="landing" data-price="399" data-time="48 ساعة" data-recommended="design-store">صفحة هبوط لمنتج واحد (Landing Page) - 350 درهم</option>
+                        <option value="landing" data-price="399" data-time="48 ساعة" data-recommended="design-store">صفحة هبوط لمنتج واحد (Landing Page) - 399 درهم</option>
                         <option value="ecommerce" data-price="800" data-time="3 أيام" data-recommended="design-luxury" selected>متجر إلكتروني متكامل (E-commerce) - 800 درهم</option>
                         <option value="company" data-price="650" data-time="3 أيام" data-recommended="design-corporate">موقع تعريفي لشركة / عيادة / مكتب - 650 درهم</option>
-                        <option value="saas" data-price="1500" data-time="4 - 5 أيام" data-recommended="design-glass">نظام فواتير / أداة ويب مخصصة - 1500 درهم</option>
+                        <option value="saas" data-price="2300" data-time="4 - 6 أيام" data-recommended="design-glass">سيت ويب بروفيسيونيل متكامل / نظام خاص - 2300 درهم</option>
                         <option value="portfolio" data-price="450" data-time="48 ساعة" data-recommended="design-luxury">معرض أعمال شخصي / براند فاخر - 450 درهم</option>
                     </select>
                 </div>
@@ -780,14 +887,14 @@
 
                 <!-- Step 5: Custom Budget Offer -->
                 <div class="form-group custom-budget-box">
-                    <span class="step-badge" style="background: rgba(212, 175, 55, 0.15); color: var(--gold-light);">الخطوة 5 • اقتراح السعر</span>
+                    <span class="step-badge" style="background: rgba(212, 175, 55, 0.16); color: var(--gold-light);">الخطوة 5 • اقتراح السعر</span>
                     <label class="main-label" for="proposedPrice">اكتب الثمن الذي تطلبه أو ميزانيتك المقترحة (اختياري)</label>
                     <div class="budget-input-wrapper">
-                        <input type="number" id="proposedPrice" min="50" placeholder="مثال: 1000" oninput="updateProposedDisplay()">
+                        <input type="number" id="proposedPrice" min="50" placeholder="مثال: 1500" oninput="updateProposedDisplay()">
                         <span class="currency-tag">درهم</span>
                     </div>
-                    <small style="display: block; margin-top: 6px; color: var(--text-secondary); font-size: 0.8rem;">
-                        يمكنك ترك الخانة فارغة لاعتماد السعر التقديري، أو كتابة المبلغ الذي تناسب ميزانيتك لنتفق عليه.
+                    <small style="display: block; margin-top: 8px; color: var(--text-secondary); font-size: 0.8rem;">
+                        يمكنك ترك الخانة فارغة لاعتماد السعر التقديري، أو كتابة المبلغ الذي يناسب ميزانيتك لنتفق عليه.
                     </small>
                 </div>
 
@@ -799,7 +906,7 @@
             </div>
 
             <!-- Live Summary Sidebar -->
-            <div class="summary-box">
+            <div class="summary-box" id="summaryCard">
                 <h3>ملخص مواصفات موقعك</h3>
                 
                 <div class="summary-row">
@@ -839,6 +946,18 @@
             </div>
         </form>
     </section>
+</div>
+
+<!-- Mobile Floating Sticky Checkout Bar -->
+<div class="mobile-sticky-bar">
+    <div class="mobile-bar-price">
+        <small>التكلفة التقديرية</small>
+        <strong><span id="mobileTotalPrice">800</span> درهم</strong>
+    </div>
+    <button type="button" class="mobile-bar-btn" onclick="triggerMobileOrder()">
+        <span>اطلب الآن</span>
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+    </button>
 </div>
 
 <footer>
@@ -914,6 +1033,19 @@
         document.getElementById('summaryAddonsCount').innerText = checkboxes.length + (checkboxes.length === 1 ? ' إضافة' : ' إضافات');
         document.getElementById('summaryTime').innerText = isUrgent ? '24 ساعة (مستعجل)' : deliveryTime;
         document.getElementById('totalPrice').innerText = finalTotal;
+        document.getElementById('mobileTotalPrice').innerText = finalTotal;
+    }
+
+    function triggerMobileOrder() {
+        const nameInput = document.getElementById('clientName');
+        if (!nameInput.value.trim()) {
+            nameInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            nameInput.focus();
+            nameInput.style.borderColor = '#ef4444';
+            setTimeout(() => nameInput.style.borderColor = '', 2000);
+            return;
+        }
+        document.getElementById('proOrderForm').dispatchEvent(new Event('submit'));
     }
 
     document.getElementById('proOrderForm').addEventListener('submit', function(e) {
@@ -941,7 +1073,7 @@
             : `💰 *التكلفة التقديرية:* ${total} درهم`;
 
         const message = 
-`مرحباً *abderrahman Studio*، أرغب في طلب تصميم موقع إلكتروني بالمواصفات التالية:
+`مرحباً *Abderrahman Studio*، أرغب في طلب تصميم موقع إلكتروني بالمواصفات التالية:
 
 👤 *الاسم / المشروع:* ${name}
 🌐 *نوع الموقع:* ${typeLabel}
